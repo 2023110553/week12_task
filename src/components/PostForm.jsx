@@ -6,7 +6,7 @@ import * as S from "./PostForm.styled";
 function PostForm({ initial = {}, submitLabel = "작성하기", onSubmit }) {
   const [title, setTitle] = useState(initial.title ?? "");
   const [content, setContent] = useState(initial.content ?? "");
-  const [author, setAuthor] = useState(initial.author ?? "");
+  const [author, setAuthor] = useState(initial.author ?? "익명");
   const [tagsText, setTagsText] = useState((initial.tags ?? []).join(", "));
   const [imageFile, setImageFile] = useState(null);
   const [preview, setPreview] = useState(initial.thumbnail ?? null);
@@ -14,7 +14,7 @@ function PostForm({ initial = {}, submitLabel = "작성하기", onSubmit }) {
   const handleFileChange = (e) => {
     const file = e.target.files[0] ?? null;
     setImageFile(file);
-    if (file) setPreview(URL.createObjectURL(file)); 
+    if (file) setPreview(URL.createObjectURL(file));
   };
 
   const handleSubmit = (e) => {
@@ -24,7 +24,20 @@ function PostForm({ initial = {}, submitLabel = "작성하기", onSubmit }) {
 
     // TODO: 입력받은 글 정보와 이미지 파일을 formData에 담기
     // tagsText는 쉼표를 기준으로 나눈 뒤 각각 "tags"라는 이름으로 추가
+    formData.append("title", title);
+    formData.append("content", content);
+    formData.append("author", author || "익명");
+    if (tagsText) {
+      const tagArr = tagsText.split(",");
+      tagArr.forEach(tag => {
+        const trimTag = tag.trim();
+        formData.append("tags", trimTag);
+      });
+    }
+    if (imageFile) {
 
+      formData.append("thumbnail", imageFile);
+    }
     onSubmit(formData); // 완성한 formData를 부모에게 전달
   };
 

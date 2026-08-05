@@ -15,6 +15,8 @@ function PostEditPage() {
   useEffect(() => {
     const fetchPost = async () => {
       // TODO: 수정할 게시글을 불러와 initial에 저장하세요.
+      const data = await getPost(postId);
+      setInitial(data);
     };
 
     fetchPost();
@@ -22,6 +24,8 @@ function PostEditPage() {
 
   const handleUpdate = async (formData) => {
     // TODO: 게시글을 수정한 뒤 수정된 게시글의 상세 페이지로 이동하세요.
+    const updated = await updatePost(postId,formData);
+    navigate(`/posts/${postId}`);
   };
 
   if (!initial) return <S.StateText $error>글을 찾을 수 없어요.</S.StateText>;

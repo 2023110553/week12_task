@@ -4,20 +4,47 @@ import { formatDate } from "../utils/date";
 import * as C from "../styles/common.styled";
 import * as S from "./CommentSection.styled";
 
-// 특정 게시글에 대한 댓글 조회 + 작성 폼입니다. 
+// 특정 게시글에 대한 댓글 조회 + 작성 폼입니다.
+
 function CommentSection({ postId }) {
   const [comments, setComments] = useState([]);
   const [text, setText] = useState("");
 
-
-
+  const fetchComment = async () => {
+    try {
+      const data = await getComments(postId);
+      setComments(data);
+      console.log(data);
+    }
+    catch (error) {
+      console.log(error);
+    }
+  }
   const handleAdd = async () => {
-
+    try {
+      const data = await createComment(postId,{ content: text });
+      setComments(data);
+      fetchComment();
+    }
+    catch (error) {
+      console.log(error);
+    }
   };
 
   const handleDelete = async (commentId) => {
-
+    try {
+      if (!window.confirm("이 댓글을 삭제할까요?")) return;
+      await deleteComment(commentId);
+      fetchComment();
+    }
+    catch (error) {
+      console.log(error);
+    }
   };
+
+  useEffect(()=>{
+    fetchComment();
+  },[postId]);
 
   return (
     <S.Wrap>

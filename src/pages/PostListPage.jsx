@@ -13,6 +13,14 @@ function PostListPage() {
       // TODO: 게시글 목록을 불러와 posts에 저장
       // 요청 실패 시 에러 상태도 함께 처리
       // 제공된 환영 글(defaultPost)은 목록에서 계속 보이도록 처리합니당
+      try{
+        const data = await getPosts();
+        setPosts(data);
+        console.log(data);
+      }
+      catch(error){
+        console.log(error);
+        };
     };
 
     fetchPosts();

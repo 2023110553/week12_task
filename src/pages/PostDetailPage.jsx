@@ -6,6 +6,7 @@ import CommentSection from "../components/CommentSection";
 import { formatDate } from "../utils/date";
 import * as C from "../styles/common.styled";
 import * as S from "./PostDetailPage.styled";
+import { axiosInstance } from "../apis/axiosInstance";
 
 // 글 상세 페이지 (상세조회 / 수정이동 / 삭제 / 댓글)
 function PostDetailPage() {
@@ -24,6 +25,16 @@ function PostDetailPage() {
     const fetchPost = async () => {
       // TODO: postId에 해당하는 게시글을 불러와 post에 저장하세요.
       // 요청 실패 시 에러 상태도 함께 처리하세요.
+      try
+      {
+        const data = await getPost(postId);
+        setPost(data);
+        console.log(data);
+      }
+      catch(error)
+      {
+        console.log(error);
+      }
     };
 
     fetchPost();
@@ -33,6 +44,8 @@ function PostDetailPage() {
     if (!window.confirm("이 글을 삭제할까요?")) return;
 
     // TODO: 현재 게시글을 삭제한 뒤 목록 페이지로 이동하세요.
+    await deletePost(postId);
+    navigate("/");
   };
 
   if (error) return <C.StateText $error>{error}</C.StateText>;

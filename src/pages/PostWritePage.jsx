@@ -10,6 +10,14 @@ function PostWritePage() {
   const handleCreate = async (formData) => {
     // TODO: 글을 작성한 뒤 서버가 돌려준 id를 이용해 상세 페이지로 이동하세요.
     // 작성 실패 시 사용자에게 알림 alert
+    try{
+      const data = await createPost(formData);
+      navigate(`/posts/${data.id}`);
+    }
+    catch(error)
+    {
+      window.alert("작성 실패")
+    }
   };
 
   return (
